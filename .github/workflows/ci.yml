@@ -96,7 +96,7 @@ jobs:
         # Fails on a tool without a description or a settings area missing from the routes export.
         run: go run ./cmd/manifest -out build/selfdocs -routes web/routes.generated.json -skills skills
       - name: Upload coverage
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           files: coverage.out
@@ -187,7 +187,7 @@ jobs:
         continue-on-error: true
         run: npx vitest run --coverage.enabled --coverage.reporter=lcov --testTimeout=20000
       - name: Upload coverage
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           files: web/coverage/lcov.info
