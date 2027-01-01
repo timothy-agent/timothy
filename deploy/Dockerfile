@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM golang:1.26.11 AS build
+FROM golang:1.26.12 AS build
 WORKDIR /src
 
 COPY go.mod go.sum ./
