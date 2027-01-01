@@ -94,7 +94,7 @@ jobs:
         # root, owns it; later steps write beside the manifest.
         run: |
           mkdir -p build
-          docker run --rm -v "$PWD":/src -w /src -e GOFLAGS=-buildvcs=false golang:1.26.11 \
+          docker run --rm -v "$PWD":/src -w /src -e GOFLAGS=-buildvcs=false golang:1.26.12 \
             go run ./cmd/manifest -out build/selfdocs-manifest \
               -routes web/routes.generated.json -skills skills \
               -version "${{ steps.version.outputs.value }}"
@@ -114,7 +114,7 @@ jobs:
           echo "docs ref: $ref"
           git -C docs-src checkout --detach "$ref"
           echo "sha=$(git -C docs-src rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 24.18.0
       - name: Validate and bundle docs
